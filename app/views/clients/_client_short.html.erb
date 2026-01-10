@@ -1,0 +1,29 @@
+<table id="<%= dom_id client %>" class="table table-bordered">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Due Date</th>
+    <th>Amount Owing</th>
+  </tr>
+
+  <tr>
+    <td>
+      <%= client.name %>
+        <%= link_to "View client", client, class: "ms-2 link-offset-2 link-underline link-underline-opacity-10" %>
+    </td>
+    <td>
+      <%= client.email %>
+    </td>
+    <td>
+      <%= number_to_phone(client.phone) %>
+    </td>
+    <td>
+      <%= client.invoices.minimum(:due_date) %>
+    </td>
+    <td>
+      <%= number_to_currency(client.invoices.sum(:total)) %>
+    </td>
+  </tr>
+
+</table>

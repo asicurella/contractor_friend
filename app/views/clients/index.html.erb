@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Clients" %>
+
+<h1>Your Clients</h1>
+
+<div id="clients" class="d-flex px-4">
+  <% @clients.each do |client| %>
+    <%= render partial: "client_short", locals: { client: client } %>
+  <% end %>
+</div>
+
+<%= link_to "Add new client", new_client_path, class: "btn btn-success" %>
